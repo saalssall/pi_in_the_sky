@@ -1,5 +1,5 @@
 # Pi in the Sky
 
-Always watching. A log analysis tool that catches malicious actors, built for the Raspberry Pi. Bash handles collection and 
-response, Python handles parsing and detection, and React presents the analysis.
-
+A log analysis tool that looks for malicious activities by trouble-makers. Scripts are written in Bash to handle collection of 
+and response to wrongdoings. Python will be used to manage parsing and detection. Finally, React will be used to presents the 
+analysis in an interactive dashboards.
