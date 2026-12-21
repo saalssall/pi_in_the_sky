@@ -1,0 +1,12 @@
+Enter a group_name: Finance
+Enter a user_name: John Smith
+New password: 
+Re-type password:
+Enter a group_name: HR
+Enter a user_name: Adam Young
+New password: 
+Re-type password:
+Enter a group_name: IT
+Enter a user_name: Maria Johnson
+New password: 
+Re-type password:
