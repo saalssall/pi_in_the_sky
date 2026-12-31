@@ -1,5 +1,37 @@
+# shellcheck shell=bash
 
-# 2. Creating users
+# Password checker
+set_password() {
+while true; do    
+    # Ask for user input 
+    read -r -s -p "Enter your password: " password
+    echo ""
+    if [ ${#password} -lt 8 ]; then
+        echo "The password is too short."
+        continue
+    fi
+    if [[ $password != *[[:digit:]]* ]]; then
+        echo "Please include at least one number."
+        continue
+    elif [[ $password != *[[:lower:]]* ]]; then
+        echo "Please include at least one lower case character."
+        continue
+    elif [[ $password != *[[:upper:]]* ]]; then
+        echo "Please include at least one upper case character."
+        continue
+    elif [[ $password != *[[:punct:]]* ]]; then
+        echo "Please include at least one symbol."
+        continue
+    fi
+    break
+done
+
+if echo "$user_name:$password" | chpasswd; then
+    echo "Success"
+fi
+}
+
+# Creating users
 create_users() {
 while true; do
     # Read user's input
@@ -16,30 +48,29 @@ while true; do
     fi
 done
 
-# 3. Set a password for the user
-passwd "$user_name"
-# Change the password aging details and let the user to change it in their next login attempt   
-chage -d 0 -m 3 -M 30 -W 7 -E 2027-01-31 "$user_name"
 
-# 4. Create a directory at the root of filesystem with the username
-dir="/$user_name"
-mkdir "$dir"
-if [ $? -ne 0 ]; then
-    echo "Error: could not create directory '$dir'."
+# Set a password for the user
+set_password "$user_name"
+# Change the password aging details and let the user to change it in their next login attempt   
+chage -m 3 -M 30 -W 7 -E 2027-01-31 "$user_name"
+
+# Create a directory at the root of filesystem with the username
+user_dir="/$user_name"
+
+if ! mkdir "$user_dir"; then
+    echo "Error: could not create directory '$user_dir'."
     exit 1
 fi
 
-# 5. Set the ownership of the directory to the user and group created
-chown "$user_name:$group_name" "$dir"
+# Set the ownership of the directory to the user and group created
+chown "$user_name:$group_name" "$user_dir"
 # Set the permissions of the directory to full control for the owner and full control for the group created
 # Set the permissions to ensure that only the owner of a file can delete it from the directory. 
-chmod 1770 "$dir" #directory  
+chmod 1770 "$user_dir" # change the permissions of the directory  
 
-# 6. Make the script executable
-chmod 755  "$0" 
-
-# 7. Show the result
-ls -ld "$dir"
+# Show the result
+ls -ld "$user_dir"
 id "$user_name"
 
 }
+
