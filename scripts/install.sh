@@ -3,8 +3,23 @@
 # 2. auditd package: linux audit service for recording activities
 # 3. shellcheck package: for any syntax issues and bad shell scripting practices
 
+# An array to hold the required packages 
+packages=(rsyslog auditd shellcheck)
+
 install_packages() {
-    apt-get update || return 1
-    apt-get install -y rsyslog auditd shellcheck || return 1
-    systemctl enable --now rsyslog auditd
+    apt-get update -qq # use -qq to hide output
+    if is_package_updated; then
+        echo "Packages are up to date"
+        return 0
+    fi
+
+    apt-get install -y "${packages[@]}" &&
+    systemctl enable --now rsyslog auditd ||
+    { echo "Error: package setup failed."; exit 1;}
+}
+
+# Check if packages are up to date
+is_package_updated() {
+    # Succeed when nothing needs installing
+    ! apt-get -s install "${packages[@]}" | grep -q '^Inst'
 }
