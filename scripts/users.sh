@@ -23,9 +23,17 @@ while true; do
         echo "Please include at least one symbol."
         continue
     fi
+    # Confirm password
+    read -r -s -p "Re-enter your password: " confirm
+    if [[ "$password" != "$confirm" ]]; then
+        echo ""
+        echo "Passwords do not match!"
+        continue
+    fi
     break
 done
 
+# Set the password if it meets all requirements
 if echo "$user_name:$password" | chpasswd; then
     echo "Success"
 fi
