@@ -7,14 +7,7 @@ dir=$(dirname "$0")
 source "$dir/users.sh"
 source "$dir/groups.sh"
 source "$dir/install.sh"
-
-# Check if the user is root user, exit otherwise
-check_root() {
-    if [ "$EUID" -ne 0 ]; then
-        echo "Run with sudo."
-        exit 1
-    fi
-}
+source "$dir/common.sh"
 
 # Main entry of the program
 main() {

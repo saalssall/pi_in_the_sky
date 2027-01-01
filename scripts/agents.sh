@@ -1,7 +1,9 @@
 #!/bin/bash
 
 # Agents
-
+dir=$(dirname "$0")
+source "$dir/common.sh"
+check_root
 # Attempt login by agents
 attempt_login() {
     local agent=$1
